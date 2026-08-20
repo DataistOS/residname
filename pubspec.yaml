@@ -1,33 +1,64 @@
+# General Section (Metadata)
 name: residname
 description: "Residname: Invoice & Billing System"
 publish_to: 'none'
+version: 0.1.1+1
 
-version: 0.1.0+1
-
+# Environment
 environment:
   sdk: ^3.8.1
 
+# Dependencies
 dependencies:
+  # Flutter SDK & Localization
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+
+  # UI Icons
   cupertino_icons: ^1.0.8
+
+  # Backend & Networking
   pocketbase: ^0.24.0
   http: ^1.6.0
+
+  # Environment Configuration
   flutter_dotenv: ^6.0.1
+
+  # Local Storage
   shared_preferences: ^2.5.3
 
+# Development Dependencies
 dev_dependencies:
+  # Flutter Testing SDK
   flutter_test:
     sdk: flutter
+
+  # Linting & Code Style
   flutter_lints: ^5.0.0
 
+  # Icon Generator
+  flutter_launcher_icons: ^0.14.4
+  
+# Flutter specific configurations
 flutter:
   uses-material-design: true
+
+  # Assets & Fonts
   assets:
     - .env
+
   fonts:
     - family: vazir
       fonts:
         - asset: assets/fonts/vazir.ttf
+
+# Flutter Launcher Icons Configuration
+flutter_launcher_icons:
+  image_path: "assets/image/logo.png"
+  android: true
+  ios: true
+  web:
+    generate: true
+    image_path: "assets/image/logo.png"
