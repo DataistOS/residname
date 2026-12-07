@@ -1,6 +1,7 @@
+// lib/main_screen.dart
 import 'package:flutter/material.dart';
 import 'models/product_model.dart';
-import 'services/pocketbase_service.dart';
+import 'services/upupa_service.dart';
 import 'screens/history_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -13,7 +14,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   final TextEditingController _barcodeController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
-  final PocketBaseService _pbService = PocketBaseService();
+  late final UpupaService _upupaService;
 
   final List<Product> _scannedProducts = [];
   num _totalAmount = 0;
@@ -22,15 +23,24 @@ class _MainScreenState extends State<MainScreen> {
   @override
   void initState() {
     super.initState();
+    _upupaService = UpupaService();
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _focusNode.requestFocus(),
     );
   }
 
+  @override
+  void dispose() {
+    _barcodeController.dispose();
+    _focusNode.dispose();
+    _upupaService.dispose();
+    super.dispose();
+  }
+
   Future<void> _onBarcodeScanned(String value) async {
     if (value.isEmpty) return;
 
-    final product = await _pbService.getProductByBarcode(value);
+    final product = await _upupaService.getProductByBarcode(value);
 
     if (product != null) {
       setState(() {
@@ -57,7 +67,7 @@ class _MainScreenState extends State<MainScreen> {
           .map((p) => {'id': p.id, 'name': p.name, 'price': p.price})
           .toList();
 
-      await _pbService.createPosOrder(itemsJson, _totalAmount);
+      await _upupaService.createPosOrder(itemsJson, _totalAmount);
 
       if (mounted) {
         setState(() {
@@ -73,11 +83,11 @@ class _MainScreenState extends State<MainScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      final message = e.toString().contains("AUTH_EXPIRED")
-          ? 'نشست منقضی شده است. لطفا دوباره وارد شوید.'
-          : 'خطا در ثبت فاکتور: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message), backgroundColor: Colors.orange),
+        SnackBar(
+          content: Text('خطا در ثبت فاکتور: $e'),
+          backgroundColor: Colors.orange,
+        ),
       );
     } finally {
       if (mounted) setState(() => _isSaving = false);

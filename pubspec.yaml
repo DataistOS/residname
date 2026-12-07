@@ -1,8 +1,11 @@
 # General Section (Metadata)
 name: residname
+homepage: https://residname.dataist.ir/
+issue_tracker: https://github.com/DataistOS/residname/issues
+documentation: https://dpic.dataist.ir/heuristic/_source/category/tools/residname.html
 description: "Residname: Invoice & Billing System"
 publish_to: 'none'
-version: 0.1.1+1
+version: 0.2.0+1
 
 # Environment
 environment:
@@ -20,7 +23,8 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # Backend & Networking
-  pocketbase: ^0.24.0
+  upupa_dart:
+    path: ../upupa/upupa_dart
   http: ^1.6.0
 
   # Environment Configuration
@@ -40,7 +44,7 @@ dev_dependencies:
 
   # Icon Generator
   flutter_launcher_icons: ^0.14.4
-  
+
 # Flutter specific configurations
 flutter:
   uses-material-design: true
