@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1] - 2026-12-14
+
+### Added
+- Unified product search and barcode lookup input in `MainScreen` supporting name and barcode matching with instant quantity selection before adding to an invoice.
+- Line-item quantity increment/decrement controls, item removal, and dynamic total recalculation in the active invoice cart.
+- Real-time contact filtering by name or phone number alongside the `daftarche` contact selector.
+- Expandable invoice cards in `HistoryScreen` showing resolved contact labels, summary sales metrics, search filtering, and item-level breakdowns (`quantity × unit price` and line totals).
+
+### Changed
+- Improved `UpupaService.getProductByBarcode` to match barcodes reliably across fetched products with a fallback to server-side barcode filtering.
+- Updated `HistoryScreen` styling and RTL layout, replacing deprecated `withOpacity` calls with `withValues`.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
