@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "residname — System Context & Boundaries",
+    "subtitle": "Flutter Linux POS client integrated with Upupa Go backend across products, daftarche, and residname collections",
+    "output": "docs/architecture/archify/html/01-context.html"
+  },
+  "components": [
+    {
+      "id": "env_config",
+      "type": "external",
+      "label": ".env & Locale Config",
+      "sublabel": "UPUPA_URL · UPUPA_TOKEN · fa_IR",
+      "pos": [
+        40,
+        210
+      ],
+      "size": [
+        200,
+        65
+      ],
+      "tag": "runtime config"
+    },
+    {
+      "id": "residname_sys",
+      "type": "frontend",
+      "label": "residname Flutter App",
+      "sublabel": "Linux · RTL · POS & History UI",
+      "pos": [
+        310,
+        210
+      ],
+      "size": [
+        215,
+        65
+      ],
+      "tag": "system boundary"
+    },
+    {
+      "id": "upupa_backend",
+      "type": "cloud",
+      "label": "Upupa Go Backend",
+      "sublabel": "http://127.0.0.1:8090/api/v1",
+      "pos": [
+        610,
+        120
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "rest api"
+    },
+    {
+      "id": "collections_store",
+      "type": "database",
+      "label": "Upupa Collections",
+      "sublabel": "products · daftarche · residname",
+      "pos": [
+        610,
+        300
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "data store"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "residname Application Boundary",
+      "wraps": [
+        "residname_sys"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "env_config",
+      "to": "residname_sys",
+      "label": "dotenv & locale",
+      "variant": "emphasis"
+    },
+    {
+      "from": "residname_sys",
+      "to": "upupa_backend",
+      "label": "upupa_dart requests",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "from": "upupa_backend",
+      "to": "collections_store",
+      "label": "CRUD & filter queries",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "POS & History Scope",
+      "items": [
+        "Unified search and barcode lookup with quantity selection and item removal",
+        "Optional customer selection from daftarche with name and phone filtering",
+        "Expandable invoice history with item breakdowns and total sales summary"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Upupa Integration",
+      "items": [
+        "Connects to Upupa REST API via upupa_dart client",
+        "Reads products (including barcode), contacts from daftarche, and invoices from residname",
+        "Creates new invoice records on submit"
+      ]
+    }
+  ]
+}

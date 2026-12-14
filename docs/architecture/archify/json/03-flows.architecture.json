@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "residname — Core Workflows",
+    "subtitle": "Barcode and name search flow, quantity & cart management, invoice creation, and history inspection",
+    "output": "docs/architecture/archify/html/03-flows.html"
+  },
+  "components": [
+    {
+      "id": "lookup_flow",
+      "type": "frontend",
+      "label": "Search & Barcode Input",
+      "sublabel": "Filter by name or barcode + Enter",
+      "pos": [
+        40,
+        190
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "tag": "step 1"
+    },
+    {
+      "id": "cart_flow",
+      "type": "frontend",
+      "label": "Cart & Quantity Control",
+      "sublabel": "Add qty · +/- item · delete · total",
+      "pos": [
+        310,
+        190
+      ],
+      "size": [
+        220,
+        65
+      ],
+      "tag": "step 2"
+    },
+    {
+      "id": "submit_flow",
+      "type": "backend",
+      "label": "Create Invoice Record",
+      "sublabel": "Optional contact + POST residname",
+      "pos": [
+        590,
+        110
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "step 3"
+    },
+    {
+      "id": "history_flow",
+      "type": "frontend",
+      "label": "History & Line Items",
+      "sublabel": "Search invoices & expand card",
+      "pos": [
+        590,
+        280
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "step 4"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "POS Billing & History Flow",
+      "wraps": [
+        "lookup_flow",
+        "cart_flow",
+        "submit_flow",
+        "history_flow"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "lookup_flow",
+      "to": "cart_flow",
+      "label": "add product",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cart_flow",
+      "to": "submit_flow",
+      "label": "submit invoice",
+      "variant": "emphasis",
+      "labelDy": -26,
+      "labelAt": [
+        607,
+        187
+      ]
+    },
+    {
+      "from": "submit_flow",
+      "to": "history_flow",
+      "label": "persisted record",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cart & Barcode Flow",
+      "items": [
+        "Filters products client-side by name or barcode and falls back to getProductByBarcode on submit",
+        "Increments quantity if product already exists in cart and recalculates total dynamically"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "History Review Flow",
+      "items": [
+        "Loads invoices and contacts to display readable customer labels",
+        "Expands any invoice card on tap to show numbered line items, unit price, and subtotal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "residname — Architecture Overview",
+    "subtitle": "Linux POS billing client built with Flutter and Upupa for DataistOS",
+    "output": "docs/architecture/archify/html/residname.html"
+  },
+  "components": [
+    {
+      "id": "linux_client",
+      "type": "frontend",
+      "label": "residname Linux Client",
+      "sublabel": "Flutter Desktop · RTL Persian UI",
+      "pos": [
+        70,
+        180
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "client"
+    },
+    {
+      "id": "upupa_api",
+      "type": "cloud",
+      "label": "Upupa Backend API",
+      "sublabel": "Go REST Service · :8090",
+      "pos": [
+        380,
+        180
+      ],
+      "size": [
+        215,
+        65
+      ],
+      "tag": "backend"
+    },
+    {
+      "id": "pos_data",
+      "type": "database",
+      "label": "POS Collections",
+      "sublabel": "products · daftarche · residname",
+      "pos": [
+        680,
+        180
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "storage"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "residname End-to-End Topology",
+      "wraps": [
+        "linux_client",
+        "upupa_api",
+        "pos_data"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "linux_client",
+      "to": "upupa_api",
+      "label": "HTTP / REST",
+      "variant": "emphasis"
+    },
+    {
+      "from": "upupa_api",
+      "to": "pos_data",
+      "label": "records API",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Release v0.2.1 Baseline",
+      "items": [
+        "Unified search/barcode workflow, quantity controls, item deletion, and contact filtering",
+        "Expandable invoice history screen with sales summary and line-item breakdown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "residname — UI & Data States",
+    "subtitle": "Loading, active cart, saving, expanded history, and error states across screens",
+    "output": "docs/architecture/archify/html/04-states.html"
+  },
+  "components": [
+    {
+      "id": "loading_state",
+      "type": "external",
+      "label": "Loading State",
+      "sublabel": "Fetching products, contacts & invoices",
+      "pos": [
+        50,
+        190
+      ],
+      "size": [
+        205,
+        65
+      ],
+      "tag": "async"
+    },
+    {
+      "id": "active_state",
+      "type": "frontend",
+      "label": "Active Cart State",
+      "sublabel": "Filtered list · items · computed total",
+      "pos": [
+        320,
+        110
+      ],
+      "size": [
+        220,
+        65
+      ],
+      "tag": "ready"
+    },
+    {
+      "id": "saving_state",
+      "type": "backend",
+      "label": "Saving State",
+      "sublabel": "_isSaving lock during API write",
+      "pos": [
+        600,
+        110
+      ],
+      "size": [
+        205,
+        65
+      ],
+      "tag": "mutation"
+    },
+    {
+      "id": "expanded_state",
+      "type": "frontend",
+      "label": "Expanded History State",
+      "sublabel": "_expandedIds set & search filter",
+      "pos": [
+        320,
+        290
+      ],
+      "size": [
+        220,
+        65
+      ],
+      "tag": "detail"
+    },
+    {
+      "id": "error_state",
+      "type": "external",
+      "label": "Error State",
+      "sublabel": "SnackBar or retry screen on failure",
+      "pos": [
+        600,
+        290
+      ],
+      "size": [
+        215,
+        65
+      ],
+      "tag": "recovery"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "State Transitions",
+      "wraps": [
+        "loading_state",
+        "active_state",
+        "saving_state",
+        "expanded_state",
+        "error_state"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "loading_state",
+      "to": "active_state",
+      "label": "data ready",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "active_state",
+      "to": "saving_state",
+      "label": "confirm invoice",
+      "variant": "emphasis"
+    },
+    {
+      "from": "saving_state",
+      "to": "active_state",
+      "label": "clear cart",
+      "variant": "dashed"
+    },
+    {
+      "from": "active_state",
+      "to": "expanded_state",
+      "label": "open history",
+      "variant": "dashed"
+    },
+    {
+      "from": "loading_state",
+      "to": "error_state",
+      "label": "request failed",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Deterministic Cart Totals",
+      "items": [
+        "Total amount is computed directly from active line items so quantity changes and removals stay consistent",
+        "Cart and selected contact reset cleanly after a successful invoice submission"
+      ]
+    }
+  ]
+}

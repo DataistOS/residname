@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "residname — Application Structure",
+    "subtitle": "Entry point, POS billing screen, invoice history screen, Upupa service, and models",
+    "output": "docs/architecture/archify/html/02-structure.html"
+  },
+  "components": [
+    {
+      "id": "main_dart",
+      "type": "frontend",
+      "label": "lib/main.dart",
+      "sublabel": "App bootstrap & theme setup",
+      "pos": [
+        50,
+        200
+      ],
+      "size": [
+        195,
+        65
+      ],
+      "tag": "entry"
+    },
+    {
+      "id": "main_screen",
+      "type": "frontend",
+      "label": "lib/main_screen.dart",
+      "sublabel": "Search/barcode, cart & checkout",
+      "pos": [
+        310,
+        120
+      ],
+      "size": [
+        220,
+        65
+      ],
+      "tag": "pos screen"
+    },
+    {
+      "id": "history_screen",
+      "type": "frontend",
+      "label": "lib/screens/history_screen.dart",
+      "sublabel": "Summary, search & expandable items",
+      "pos": [
+        310,
+        290
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "history screen"
+    },
+    {
+      "id": "upupa_service",
+      "type": "backend",
+      "label": "lib/services/upupa_service.dart",
+      "sublabel": "Products, contacts & invoice APIs",
+      "pos": [
+        620,
+        120
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "service layer"
+    },
+    {
+      "id": "product_model",
+      "type": "database",
+      "label": "lib/models/product_model.dart",
+      "sublabel": "Product · ContactItem · InvoiceRecordModel",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        245,
+        65
+      ],
+      "tag": "domain models"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Flutter Presentation & Data Layer",
+      "wraps": [
+        "main_dart",
+        "main_screen",
+        "history_screen",
+        "upupa_service",
+        "product_model"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "main_dart",
+      "to": "main_screen",
+      "label": "home route",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "main_screen",
+      "to": "history_screen",
+      "label": "push HistoryScreen",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "main_screen",
+      "to": "upupa_service",
+      "label": "load & create invoice",
+      "variant": "emphasis"
+    },
+    {
+      "from": "history_screen",
+      "to": "upupa_service",
+      "label": "history & contacts",
+      "variant": "emphasis"
+    },
+    {
+      "from": "upupa_service",
+      "to": "product_model",
+      "label": "deserialize records",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "UI Screens",
+      "items": [
+        "MainScreen handles product search/barcode, pending quantity, cart editing, and contact lookup",
+        "HistoryScreen provides total sales/count summary, search filter, and expandable line items"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Service & Models",
+      "items": [
+        "UpupaService wraps getProducts, getProductByBarcode, getContacts, createInvoice, and getInvoiceHistory",
+        "Domain models map raw collection records into typed Dart objects"
+      ]
+    }
+  ]
+}
